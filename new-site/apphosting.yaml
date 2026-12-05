@@ -1,0 +1,13 @@
+runConfig:
+  minInstances: 0
+  maxInstances: 2
+  memoryMiB: 1024
+env:
+  - variable: ORDER_STATUS_STORE
+    value: firestore
+    availability:
+      - RUNTIME
+  - variable: ORDER_SYNC_PASSWORD
+    secret: LEADS_DASHBOARD_PASSWORD
+    availability:
+      - RUNTIME

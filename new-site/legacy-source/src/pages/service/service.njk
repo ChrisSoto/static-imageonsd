@@ -1,0 +1,50 @@
+---
+pagination:
+  data: services
+  size: 1
+  alias: service
+permalink: "services/{{ service.fields.slug }}/"
+layout: base.njk
+eleventyComputed:
+  title: "{{ service.fields.metaTitle or home.metaTitle }}"
+  description: "{{ service.fields.metaDescription or home.metaDescription }}"
+  email: "{{ home.eMail }}"
+  phoneNumber: "{{ home.phoneNumber }}"
+  googleMap: "{{ home.googleMap }}"
+  cityMap: "{{ home.cityMap }}"
+  address: "{{ home.address }}"
+---
+
+{%- include "partials/phone-address.njk" -%}
+
+{% from 'macros/default-layout-selector.njk' import defaultLayoutSelector %}
+
+{{ defaultLayoutSelector(
+    hero=service.fields.heroSection.fields,
+    gallery=service.fields.gallerySection.fields,
+    copy=service.fields.copySection.fields, 
+    faq=service.fields.faqSection.fields,
+    phone=phoneNumber,
+    page=page)
+}}
+
+{%- if service.fields.slug == "embroidery" or service.fields.slug == "custom-t-shirts" -%}
+<section class="section mx-4 p-4 mb-16 bg-zinc-50 rounded border" aria-labelledby="service-shop-locations">
+  <h2 id="service-shop-locations">Visit an Image On shop near you</h2>
+  <p>Bring your artwork or talk through your project in person at one of our two San Diego County shops. Same-day service may be available for qualifying orders; call your preferred shop to confirm the artwork, garment stock, quantity, and deadline.</p>
+  <ul>
+    <li><a href="/city/santee/">Santee shop</a></li>
+    <li><a href="/city/downtown-san-diego/">Downtown San Diego shop</a></li>
+  </ul>
+</section>
+{%- endif -%}
+
+{% if service.fields.slug == "custom-t-shirts" %}
+<aside class="section p-4 mb-8" aria-labelledby="printing-method-guide-title">
+  <div class="p-6 rounded-xl bg-zinc-100">
+    <h2 id="printing-method-guide-title" class="text-2xl font-bold text-gray-900">Which shirt-printing method should you choose?</h2>
+    <p class="text-gray-700">See how digital garment printing compares for small orders, full-color artwork, rush projects, and large simple-color runs.</p>
+    <a href="/dtg-dtf-vs-screen-printing/">Read our DTG vs screen printing guide →</a>
+  </div>
+</aside>
+{% endif %}

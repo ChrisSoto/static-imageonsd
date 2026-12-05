@@ -1,0 +1,517 @@
+[
+  {
+    "route": "/",
+    "filename": "home.html",
+    "live": true
+  },
+  {
+    "route": "/blog",
+    "filename": "blog.html",
+    "live": true
+  },
+  {
+    "route": "/blog/1",
+    "filename": "blog__1.html",
+    "live": true
+  },
+  {
+    "route": "/blog/2024-custom-t-shirt-trends-a-nostalgic-escape-to-simpler-times",
+    "filename": "blog__2024-custom-t-shirt-trends-a-nostalgic-escape-to-simpler-times.html",
+    "live": true
+  },
+  {
+    "route": "/blog/boost-your-san-diego-brand-with-dtg-printing-8-reasons-small-businesses-love-it",
+    "filename": "blog__boost-your-san-diego-brand-with-dtg-printing-8-reasons-small-businesses-love-it.html",
+    "live": true
+  },
+  {
+    "route": "/blog/custom-embroidery-in-san-diego-professional-apparel-for-schools-teams-and-events",
+    "filename": "blog__custom-embroidery-in-san-diego-professional-apparel-for-schools-teams-and-events.html",
+    "live": true
+  },
+  {
+    "route": "/blog/custom-t-shirt-printing-in-the-east-county-spring-valley-area",
+    "filename": "blog__custom-t-shirt-printing-in-the-east-county-spring-valley-area.html",
+    "live": true
+  },
+  {
+    "route": "/blog/custom-t-shirts-and-embroidery-in-san-diego-how-to-choose-the-right-shop-for-your-business",
+    "filename": "blog__custom-t-shirts-and-embroidery-in-san-diego-how-to-choose-the-right-shop-for-your-business.html",
+    "live": true
+  },
+  {
+    "route": "/blog/custom-t-shirts-and-hats-in-san-diego-branded-apparel-that-gets-you-noticed",
+    "filename": "blog__custom-t-shirts-and-hats-in-san-diego-branded-apparel-that-gets-you-noticed.html",
+    "live": true
+  },
+  {
+    "route": "/blog/how-to-design-a-custom-t-shirt-with-ai-a-beginner-s-guide",
+    "filename": "blog__how-to-design-a-custom-t-shirt-with-ai-a-beginner-s-guide.html",
+    "live": true
+  },
+  {
+    "route": "/blog/pickleball-can-make-you-a-better-person",
+    "filename": "blog__pickleball-can-make-you-a-better-person.html",
+    "live": true
+  },
+  {
+    "route": "/blog/why-shopping-local-is-better-than-on-demand-a-guide-for-consumers",
+    "filename": "blog__why-shopping-local-is-better-than-on-demand-a-guide-for-consumers.html",
+    "live": true
+  },
+  {
+    "route": "/boost-your-santee-business-with-custom-banners-and-stickers",
+    "filename": "boost-your-santee-business-with-custom-banners-and-stickers.html",
+    "live": true
+  },
+  {
+    "route": "/city/carmel-mountain",
+    "filename": "city__carmel-mountain.html",
+    "live": true
+  },
+  {
+    "route": "/city/chula-vista",
+    "filename": "city__chula-vista.html",
+    "live": true
+  },
+  {
+    "route": "/city/coronado",
+    "filename": "city__coronado.html",
+    "live": true
+  },
+  {
+    "route": "/city/downtown-san-diego",
+    "filename": "city__downtown-san-diego.html",
+    "live": true
+  },
+  {
+    "route": "/city/el-cajon",
+    "filename": "city__el-cajon.html",
+    "live": true
+  },
+  {
+    "route": "/city/la-jolla",
+    "filename": "city__la-jolla.html",
+    "live": true
+  },
+  {
+    "route": "/city/lakeside",
+    "filename": "city__lakeside.html",
+    "live": true
+  },
+  {
+    "route": "/city/miramar",
+    "filename": "city__miramar.html",
+    "live": true
+  },
+  {
+    "route": "/city/national-city",
+    "filename": "city__national-city.html",
+    "live": true
+  },
+  {
+    "route": "/city/point-loma",
+    "filename": "city__point-loma.html",
+    "live": true
+  },
+  {
+    "route": "/city/rancho-bernardo",
+    "filename": "city__rancho-bernardo.html",
+    "live": true
+  },
+  {
+    "route": "/city/rancho-san-diego",
+    "filename": "city__rancho-san-diego.html",
+    "live": true
+  },
+  {
+    "route": "/city/santee",
+    "filename": "city__santee.html",
+    "live": true
+  },
+  {
+    "route": "/city/spring-valley",
+    "filename": "city__spring-valley.html",
+    "live": true
+  },
+  {
+    "route": "/custom-banners-and-same-day-printing-in-spring-valley",
+    "filename": "custom-banners-and-same-day-printing-in-spring-valley.html",
+    "live": true
+  },
+  {
+    "route": "/custom-hat-embroidery-in-santee-ca",
+    "filename": "custom-hat-embroidery-in-santee-ca.html",
+    "live": true
+  },
+  {
+    "route": "/custom-hat-embroidery-san-diego",
+    "filename": "custom-hat-embroidery-san-diego.html",
+    "live": true
+  },
+  {
+    "route": "/custom-printing-embroidery-and-engraving-services-in-el-cajon",
+    "filename": "custom-printing-embroidery-and-engraving-services-in-el-cajon.html",
+    "live": true
+  },
+  {
+    "route": "/custom-t-shirt-printing-in-santee-ca",
+    "filename": "custom-t-shirt-printing-in-santee-ca.html",
+    "live": true
+  },
+  {
+    "route": "/custom-team-shirts-and-hats-in-santee-ca",
+    "filename": "custom-team-shirts-and-hats-in-santee-ca.html",
+    "live": true
+  },
+  {
+    "route": "/designer",
+    "filename": "designer.html",
+    "live": true
+  },
+  {
+    "route": "/dtf-work-shirt-printing-in-santee-ca",
+    "filename": "dtf-work-shirt-printing-in-santee-ca.html",
+    "live": true
+  },
+  {
+    "route": "/dtg-dtf-vs-screen-printing",
+    "filename": "dtg-dtf-vs-screen-printing.html",
+    "live": true
+  },
+  {
+    "route": "/dtg-photo-t-shirt-printing-in-santee-ca",
+    "filename": "dtg-photo-t-shirt-printing-in-santee-ca.html",
+    "live": true
+  },
+  {
+    "route": "/leads",
+    "filename": "leads.html",
+    "live": true
+  },
+  {
+    "route": "/reviews",
+    "filename": "reviews.html",
+    "live": true
+  },
+  {
+    "route": "/same-day-embroidery-and-monogramming-near-me-custom-apparel-fast",
+    "filename": "same-day-embroidery-and-monogramming-near-me-custom-apparel-fast.html",
+    "live": true
+  },
+  {
+    "route": "/services/banners-and-stickers",
+    "filename": "services__banners-and-stickers.html",
+    "live": true
+  },
+  {
+    "route": "/services/banners-and-stickers/carmel-mountain",
+    "filename": "services__banners-and-stickers__carmel-mountain.html",
+    "live": true
+  },
+  {
+    "route": "/services/banners-and-stickers/chula-vista",
+    "filename": "services__banners-and-stickers__chula-vista.html",
+    "live": true
+  },
+  {
+    "route": "/services/banners-and-stickers/coronado",
+    "filename": "services__banners-and-stickers__coronado.html",
+    "live": true
+  },
+  {
+    "route": "/services/banners-and-stickers/downtown-san-diego",
+    "filename": "services__banners-and-stickers__downtown-san-diego.html",
+    "live": true
+  },
+  {
+    "route": "/services/banners-and-stickers/el-cajon",
+    "filename": "services__banners-and-stickers__el-cajon.html",
+    "live": true
+  },
+  {
+    "route": "/services/banners-and-stickers/la-jolla",
+    "filename": "services__banners-and-stickers__la-jolla.html",
+    "live": true
+  },
+  {
+    "route": "/services/banners-and-stickers/lakeside",
+    "filename": "services__banners-and-stickers__lakeside.html",
+    "live": true
+  },
+  {
+    "route": "/services/banners-and-stickers/miramar",
+    "filename": "services__banners-and-stickers__miramar.html",
+    "live": true
+  },
+  {
+    "route": "/services/banners-and-stickers/national-city",
+    "filename": "services__banners-and-stickers__national-city.html",
+    "live": true
+  },
+  {
+    "route": "/services/banners-and-stickers/point-loma",
+    "filename": "services__banners-and-stickers__point-loma.html",
+    "live": true
+  },
+  {
+    "route": "/services/banners-and-stickers/rancho-bernardo",
+    "filename": "services__banners-and-stickers__rancho-bernardo.html",
+    "live": true
+  },
+  {
+    "route": "/services/banners-and-stickers/rancho-san-diego",
+    "filename": "services__banners-and-stickers__rancho-san-diego.html",
+    "live": true
+  },
+  {
+    "route": "/services/banners-and-stickers/santee",
+    "filename": "services__banners-and-stickers__santee.html",
+    "live": true
+  },
+  {
+    "route": "/services/banners-and-stickers/spring-valley",
+    "filename": "services__banners-and-stickers__spring-valley.html",
+    "live": true
+  },
+  {
+    "route": "/services/custom-t-shirts",
+    "filename": "services__custom-t-shirts.html",
+    "live": true
+  },
+  {
+    "route": "/services/custom-t-shirts/carmel-mountain",
+    "filename": "services__custom-t-shirts__carmel-mountain.html",
+    "live": true
+  },
+  {
+    "route": "/services/custom-t-shirts/chula-vista",
+    "filename": "services__custom-t-shirts__chula-vista.html",
+    "live": true
+  },
+  {
+    "route": "/services/custom-t-shirts/coronado",
+    "filename": "services__custom-t-shirts__coronado.html",
+    "live": true
+  },
+  {
+    "route": "/services/custom-t-shirts/downtown-san-diego",
+    "filename": "services__custom-t-shirts__downtown-san-diego.html",
+    "live": true
+  },
+  {
+    "route": "/services/custom-t-shirts/el-cajon",
+    "filename": "services__custom-t-shirts__el-cajon.html",
+    "live": true
+  },
+  {
+    "route": "/services/custom-t-shirts/la-jolla",
+    "filename": "services__custom-t-shirts__la-jolla.html",
+    "live": true
+  },
+  {
+    "route": "/services/custom-t-shirts/lakeside",
+    "filename": "services__custom-t-shirts__lakeside.html",
+    "live": true
+  },
+  {
+    "route": "/services/custom-t-shirts/miramar",
+    "filename": "services__custom-t-shirts__miramar.html",
+    "live": true
+  },
+  {
+    "route": "/services/custom-t-shirts/national-city",
+    "filename": "services__custom-t-shirts__national-city.html",
+    "live": true
+  },
+  {
+    "route": "/services/custom-t-shirts/point-loma",
+    "filename": "services__custom-t-shirts__point-loma.html",
+    "live": true
+  },
+  {
+    "route": "/services/custom-t-shirts/rancho-bernardo",
+    "filename": "services__custom-t-shirts__rancho-bernardo.html",
+    "live": true
+  },
+  {
+    "route": "/services/custom-t-shirts/rancho-san-diego",
+    "filename": "services__custom-t-shirts__rancho-san-diego.html",
+    "live": true
+  },
+  {
+    "route": "/services/custom-t-shirts/santee",
+    "filename": "services__custom-t-shirts__santee.html",
+    "live": true
+  },
+  {
+    "route": "/services/custom-t-shirts/spring-valley",
+    "filename": "services__custom-t-shirts__spring-valley.html",
+    "live": true
+  },
+  {
+    "route": "/services/embroidery",
+    "filename": "services__embroidery.html",
+    "live": true
+  },
+  {
+    "route": "/services/embroidery/carmel-mountain",
+    "filename": "services__embroidery__carmel-mountain.html",
+    "live": true
+  },
+  {
+    "route": "/services/embroidery/chula-vista",
+    "filename": "services__embroidery__chula-vista.html",
+    "live": true
+  },
+  {
+    "route": "/services/embroidery/coronado",
+    "filename": "services__embroidery__coronado.html",
+    "live": true
+  },
+  {
+    "route": "/services/embroidery/downtown-san-diego",
+    "filename": "services__embroidery__downtown-san-diego.html",
+    "live": true
+  },
+  {
+    "route": "/services/embroidery/el-cajon",
+    "filename": "services__embroidery__el-cajon.html",
+    "live": true
+  },
+  {
+    "route": "/services/embroidery/la-jolla",
+    "filename": "services__embroidery__la-jolla.html",
+    "live": true
+  },
+  {
+    "route": "/services/embroidery/lakeside",
+    "filename": "services__embroidery__lakeside.html",
+    "live": true
+  },
+  {
+    "route": "/services/embroidery/miramar",
+    "filename": "services__embroidery__miramar.html",
+    "live": true
+  },
+  {
+    "route": "/services/embroidery/national-city",
+    "filename": "services__embroidery__national-city.html",
+    "live": true
+  },
+  {
+    "route": "/services/embroidery/point-loma",
+    "filename": "services__embroidery__point-loma.html",
+    "live": true
+  },
+  {
+    "route": "/services/embroidery/rancho-bernardo",
+    "filename": "services__embroidery__rancho-bernardo.html",
+    "live": true
+  },
+  {
+    "route": "/services/embroidery/rancho-san-diego",
+    "filename": "services__embroidery__rancho-san-diego.html",
+    "live": true
+  },
+  {
+    "route": "/services/embroidery/santee",
+    "filename": "services__embroidery__santee.html",
+    "live": true
+  },
+  {
+    "route": "/services/embroidery/spring-valley",
+    "filename": "services__embroidery__spring-valley.html",
+    "live": true
+  },
+  {
+    "route": "/services/engraving",
+    "filename": "services__engraving.html",
+    "live": true
+  },
+  {
+    "route": "/services/engraving/carmel-mountain",
+    "filename": "services__engraving__carmel-mountain.html",
+    "live": true
+  },
+  {
+    "route": "/services/engraving/chula-vista",
+    "filename": "services__engraving__chula-vista.html",
+    "live": true
+  },
+  {
+    "route": "/services/engraving/coronado",
+    "filename": "services__engraving__coronado.html",
+    "live": true
+  },
+  {
+    "route": "/services/engraving/downtown-san-diego",
+    "filename": "services__engraving__downtown-san-diego.html",
+    "live": true
+  },
+  {
+    "route": "/services/engraving/el-cajon",
+    "filename": "services__engraving__el-cajon.html",
+    "live": true
+  },
+  {
+    "route": "/services/engraving/la-jolla",
+    "filename": "services__engraving__la-jolla.html",
+    "live": true
+  },
+  {
+    "route": "/services/engraving/lakeside",
+    "filename": "services__engraving__lakeside.html",
+    "live": true
+  },
+  {
+    "route": "/services/engraving/miramar",
+    "filename": "services__engraving__miramar.html",
+    "live": true
+  },
+  {
+    "route": "/services/engraving/national-city",
+    "filename": "services__engraving__national-city.html",
+    "live": true
+  },
+  {
+    "route": "/services/engraving/point-loma",
+    "filename": "services__engraving__point-loma.html",
+    "live": true
+  },
+  {
+    "route": "/services/engraving/rancho-bernardo",
+    "filename": "services__engraving__rancho-bernardo.html",
+    "live": true
+  },
+  {
+    "route": "/services/engraving/rancho-san-diego",
+    "filename": "services__engraving__rancho-san-diego.html",
+    "live": true
+  },
+  {
+    "route": "/services/engraving/santee",
+    "filename": "services__engraving__santee.html",
+    "live": true
+  },
+  {
+    "route": "/services/engraving/spring-valley",
+    "filename": "services__engraving__spring-valley.html",
+    "live": true
+  },
+  {
+    "route": "/services/screen-printing",
+    "filename": "services__screen-printing.html",
+    "live": true
+  },
+  {
+    "route": "/x/pricing/cost-pricing",
+    "filename": "x__pricing__cost-pricing.html",
+    "live": true
+  },
+  {
+    "route": "/x/pricing/t-shirts",
+    "filename": "x__pricing__t-shirts.html",
+    "live": true
+  }
+]

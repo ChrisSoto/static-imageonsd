@@ -1,0 +1,21 @@
+{
+  "description": "These 16 destinations returned HTTP 404 on imageonsd.com when the live snapshot was captured. Their original link paths are preserved as requested.",
+  "routes": [
+    "/services/custom-t-shirts/banners-and-stickers",
+    "/services/embroidery/banners-and-stickers",
+    "/services/banners-and-stickers/banners-and-stickers",
+    "/services/engraving/banners-and-stickers",
+    "/services/custom-t-shirts/custom-t-shirts",
+    "/services/embroidery/custom-t-shirts",
+    "/services/banners-and-stickers/custom-t-shirts",
+    "/services/engraving/custom-t-shirts",
+    "/services/custom-t-shirts/embroidery",
+    "/services/embroidery/embroidery",
+    "/services/banners-and-stickers/embroidery",
+    "/services/engraving/embroidery",
+    "/services/custom-t-shirts/engraving",
+    "/services/embroidery/engraving",
+    "/services/banners-and-stickers/engraving",
+    "/services/engraving/engraving"
+  ]
+}

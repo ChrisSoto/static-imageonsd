@@ -1,0 +1,56 @@
+{%- macro heroSection(fields, phone, isHome=false) -%}
+
+<div class="section-full relative h-[520px] md:h-[600px] overflow-clip">
+{% if isHome %}
+<style>
+.thanksgiving-notice { position:absolute; top:100px; left:42%; width:34%; max-width:560px; padding:30px 24px; text-align:center; background:rgba(255,255,255,.80); border:2px solid #ef4444; border-radius:16px; box-shadow:0 8px 28px rgba(0,0,0,.12); color:#111827; z-index:1; }
+.thanksgiving-notice strong { display:block; font-size:clamp(22px,2vw,32px); line-height:1.2; color:#dc2626; }
+.thanksgiving-notice p { margin:14px 0 0; font-size:18px; line-height:1.5; }
+@media (max-width:1023px) { .thanksgiving-notice { top:auto; bottom:18px; left:16px; width:calc(100% - 32px); max-width:480px; padding:16px; } .thanksgiving-notice strong { font-size:22px; } .thanksgiving-notice p { font-size:16px; margin-top:8px; } }
+</style>
+<aside class="thanksgiving-notice" aria-label="Thanksgiving holiday hours">
+  <strong>Closed Thanksgiving Day</strong>
+  <p>Thursday, November 26, 2026</p>
+  <p style="font-size:clamp(24px,2vw,32px);font-weight:700;color:#dc2626;line-height:1.25;">Wishing you a Happy Thanksgiving!</p>
+</aside>
+{% endif %}
+  <img src="/assets/sd_day_1.webp" alt="ImageOn San Diego custom t-shirt and embroidery service shop" class="absolute top-0 left-0 w-full h-[520px] md:h-[600px] object-cover z-[-10]">
+  <div class="section flex flex-row px-4 xl:px-0">
+
+    <div class="w-full sm:w-8/12 md:w-5/12 lg:w-4/12 relative">
+
+      <h1 class="text-black text-2xl md:text-3xl mt-4">{{ fields.h1 | safe }}</h1>
+      <a class="my-4" href="/reviews/">
+        <span class="text-3xl md:text-4xl text-yellow-300 text-center poppins-bold" style="text-shadow: 2px 2px 0 black/20;">★★★★★</span>
+        <span class="text-2xl md:text-3xl font-bold">5.0 <span class="text-sm font-normal">(90 Reviews)</span></span>
+      </a>
+      <div class="sub-heading font-bold mb-4 w-3/4 sm:w-full mt-4 md:text-xl" style="text-shadow: 1px 1px 0 white;" >{{ fields.subHeading | safe }}</div>
+
+
+      <div class="flex gap-x-4">
+        <a href="#quote" class="text-white bg-red-500 hover:bg-red-500 hover:text-white hover:underline hover:shadow-none text-sm md:text-lg rounded-full mb-4 p-2 px-6 sm:text-sm poppins-medium shadow-md">Get a Free Quote!</a>
+        {# <img class="object-none object-left" src="/assets/phone-arrow.webp" alt="arrow point to phone number"> #}
+      </div>
+
+      <script>
+        function gtag_phone_call() {
+          window.dataLayer.push({
+            'event': 'phone_click'
+          })
+        }
+      </script>
+
+      <div class="short-copy font-bold md:text-xl" style="text-shadow: 1px 1px 0 white;">
+        {{ fields.text |safe }}
+      </div>
+
+
+
+    </div>
+
+    <img eleventy:widths="625" class="absolute z-[-10] bottom-0 right-[-150px] md:right-0 object-right" src="/assets/people.webp" alt="ImageOn San Diego custom t-shirt and embroidery service shop">
+
+  </div>
+</div>
+
+{%- endmacro -%}

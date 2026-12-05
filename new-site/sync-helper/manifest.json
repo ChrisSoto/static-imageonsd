@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Image On — Printavo Status Sync",
+  "version": "1.0.2",
+  "description": "Copies invoice number, order status, and production due date from your signed-in Printavo browser to your status page.",
+  "permissions": [
+    "alarms",
+    "storage",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://www.printavo.com/*",
+    "http://127.0.0.1:3000/*",
+    "https://us-central1-imageonsd-af038.cloudfunctions.net/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Printavo status sync — click to sync now"
+  },
+  "options_page": "options.html"
+}
