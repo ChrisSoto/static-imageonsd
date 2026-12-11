@@ -3,13 +3,13 @@
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useRef, useState } from 'react';
 import { exportMockup } from './mockup-export';
-import PricingPanel from './pricing-panel';
 import { garmentViews, mockupFonts, viewLabels } from '../../lib/designer/mockup-model.mjs';
 import { mockupDecorationEstimate, formatMoney } from '../../lib/designer/pricing.mjs';
+import { preloadedGarments } from '../../lib/designer/preloaded-products.mjs';
 const methods = ['DTF', 'DTG', 'Embroidery'];
 const garmentTypes = [
     { id: 'tshirt', label: 'T-shirt', description: 'Next Level 3600', prefix: 'NL3600' },
-    { id: 'hoodie', label: 'Hoodie', description: 'Gildan 18000 · crewneck sweatshirt', prefix: '18000' },
+    { id: 'hoodie', label: 'Hoodie', description: 'Gildan 18500 · hooded sweatshirt', prefix: '18500' },
     { id: 'polo', label: 'Polo', description: 'Port Authority K500', prefix: 'K500' },
     { id: 'hat', label: 'Hat', description: 'Port Authority Flexfit 110', prefix: 'C110' },
 ];
@@ -43,15 +43,14 @@ async function readArtwork(file) {
     }
 }
 export default function Design() {
-    const [query, setQuery] = useState(''), [styles, setStyles] = useState([]), [total, setTotal] = useState(0), [searchError, setSearchError] = useState('');
     const [activeGarmentType, setActiveGarmentType] = useState(null);
-    const [product, setProduct] = useState(null), [selectedColor, setSelectedColor] = useState(''), [productError, setProductError] = useState(''), [loadingProduct, setLoadingProduct] = useState(false);
+    const [product, setProduct] = useState(null), [selectedColor, setSelectedColor] = useState(''), [productError, setProductError] = useState('');
     const [views, setViews] = useState(['front']), [activeView, setActiveView] = useState('front'), [failedViews, setFailedViews] = useState([]);
     const [layers, setLayers] = useState([]), [selectedLayer, setSelectedLayer] = useState('');
     const [pendingPosition, setPendingPosition] = useState('Left chest'), [pendingMethod, setPendingMethod] = useState('DTF');
     const [quantity, setQuantity] = useState(1);
     const [message, setMessage] = useState(''), [busy, setBusy] = useState(false), [dirty, setDirty] = useState(false);
-    const fileInput = useRef(null), requestId = useRef(0), dirtyRef = useRef(false);
+    const fileInput = useRef(null), dirtyRef = useRef(false);
     dirtyRef.current = dirty;
     const interaction = useRef(null);
     const color = product?.colors.find(c => c.code === selectedColor);
@@ -69,59 +68,28 @@ export default function Design() {
     });
     const markDirty = () => { setDirty(true); setMessage(''); };
     function edit(id, change) { setLayers(items => items.map(l => l.id === id ? { ...l, ...change } : l)); markDirty(); }
-    useEffect(() => { const c = new AbortController(); const timer = setTimeout(async () => { try {
-        const r = await fetch('/api/designer/catalog?' + new URLSearchParams({ q: query.trim(), limit: '12' }), { signal: c.signal });
-        const data = await r.json();
-        if (!r.ok)
-            throw Error(data.error || 'Garment search unavailable.');
-        const exactType = garmentTypes.find(type => type.prefix === query.trim().toUpperCase());
-        setStyles(exactType ? (data.styles || []).filter(code => code === exactType.prefix) : (data.styles || []));
-        setTotal(data.total || 0);
-        setSearchError('');
-    }
-    catch (e) {
-        if (!c.signal.aborted)
-            setSearchError(e.message);
-    } }, 300); return () => { clearTimeout(timer); c.abort(); }; }, [query, activeGarmentType]);
     useEffect(() => { const warn = (e) => { if (dirtyRef.current) {
         e.preventDefault();
     } }; window.addEventListener('beforeunload', warn); return () => window.removeEventListener('beforeunload', warn); }, []);
-    async function chooseStyle(style) {
+    function chooseStyle(style) {
         if (layers.length && !window.confirm('Change garment and clear the current artwork?'))
             return;
-        const request = ++requestId.current;
-        setLoadingProduct(true);
         setProductError('');
-        try {
-            const r = await fetch('/api/designer/catalog?' + new URLSearchParams({ style }));
-            const data = await r.json();
-            if (!r.ok)
-                throw Error(data.error || 'Could not load garment.');
-            if (request !== requestId.current)
-                return;
-            const item = data;
-            const first = item.colors.find(c => c.image) || item.colors[0];
-            const isCap = /caps|headwear/i.test(item.category || '');
-            setProduct(item);
-            setPendingMethod(isCap ? 'Embroidery' : 'DTF');
-            setPendingPosition(isCap ? 'Center' : 'Left chest');
-            setSelectedColor(first?.code || '');
-            const allViews = Object.keys(garmentViews(item, first?.code || ''));
-            setViews(allViews);
-            setActiveView(allViews[0] || 'front');
-            setLayers([]);
-            setSelectedLayer('');
-            setFailedViews([]);
-            markDirty();
-        }
-        catch (e) {
-            if (request === requestId.current)
-                setProductError(e.message);
-        }
-        finally {
-            if (request === requestId.current)
-                setLoadingProduct(false);
-        }
+        const item = preloadedGarments[style];
+        if (!item) { setProductError('That garment is not in the four preloaded styles.'); return; }
+        const first = item.colors[0];
+        const isCap = /caps|headwear/i.test(item.category || '');
+        setProduct(item);
+        setPendingMethod(isCap ? 'Embroidery' : 'DTF');
+        setPendingPosition(isCap ? 'Center' : 'Left chest');
+        setSelectedColor(first?.code || '');
+        const allViews = Object.keys(garmentViews(item, first?.code || ''));
+        setViews(allViews);
+        setActiveView(allViews[0] || 'front');
+        setLayers([]);
+        setSelectedLayer('');
+        setFailedViews([]);
+        markDirty();
     }
     function toggleView(view) { if (views.includes(view)) {
         if (views.length === 1)
@@ -171,9 +139,6 @@ export default function Design() {
     function finish() { interaction.current = null; }
     function openGarmentPicker(type) {
         setActiveGarmentType(type);
-        setQuery(type.prefix);
-        setSearchError('');
-        setStyles([]);
     }
     async function download() { if (!product)
         return; setBusy(true); setMessage('Preparing final PNG…'); try {
@@ -187,15 +152,14 @@ export default function Design() {
         setBusy(false);
     } }
     function reset() { if (dirty && !window.confirm('Start a new mockup and discard your current design?'))
-        return; ++requestId.current; setProduct(null); setSelectedColor(''); setFailedViews([]); setPendingPosition('Left chest'); setPendingMethod('DTF'); setQuantity(1); setQuery(''); setLayers([]); setSelectedLayer(''); setViews(['front']); setActiveView('front'); setDirty(false); setMessage(''); setProductError(''); setLoadingProduct(false); }
+        return; setProduct(null); setSelectedColor(''); setFailedViews([]); setPendingPosition('Left chest'); setPendingMethod('DTF'); setQuantity(1); setLayers([]); setSelectedLayer(''); setViews(['front']); setActiveView('front'); setDirty(false); setMessage(''); setProductError(''); }
     return <div className="mockup-page">
   <div className="page-heading"><div><div className="eyebrow">GARMENT DESIGN STUDIO</div><h1>T-Shirt Designer</h1><p>Choose a garment, add artwork and text, then download your design.</p></div><div className="designer-header-actions"><div className="designer-quote-controls"><label>Quantity<input aria-label="Mockup quantity" type="number" min="1" max="9999" step="1" value={quantity} onChange={event => { const next = Number(event.target.value); setQuantity(Number.isFinite(next) ? clamp(Math.trunc(next), 1, 9999) : 1); }}/></label><div className="designer-estimate" aria-live="polite"><small>Decoration estimate{estimate?.sides?.includes('front') && estimate?.sides?.includes('back') ? ' · front + back' : ''}</small><strong>{!product ? 'Choose a garment' : estimate ? formatMoney(estimate.totalCents) : 'Ask for pricing'}</strong><small>{estimate ? `${formatMoney(estimate.unitCents)} each · ${quantity} pieces` : 'Blank garment cost is separate'}</small></div></div><div className="detail-actions"><button disabled={busy} onClick={reset}>Reset</button><button disabled={busy || !product} onClick={() => void download()}>{busy ? 'Preparing…' : 'Download PNG'}</button></div></div></div>
   {message && <p className="designer-message" role="status" aria-live="polite">{message}</p>}
   <div className="mockup-layout">
    <fieldset className="card section mockup-controls" disabled={busy}><legend className="sr-only">Design controls</legend>
     <h2>1. Choose a garment</h2><div className="garment-type-grid">{garmentTypes.map(type => <button type="button" className="garment-type-card" key={type.id} aria-label={`${type.label}: ${type.description}`} onClick={() => openGarmentPicker(type)}><strong>{type.label}</strong><span className="garment-type-icon" aria-hidden="true">{type.id === 'tshirt' ? 'T' : type.id === 'hoodie' ? 'H' : type.id === 'polo' ? 'P' : 'C'}</span></button>)}</div>
-    {searchError && <p role="status" className="warn">{searchError}</p>}
-    {loadingProduct && <p role="status">Loading garment views…</p>}{productError && <p role="alert" className="warn">{productError}</p>}
+    {productError && <p role="alert" className="warn">{productError}</p>}
     {product && <><strong>{product.brand} · {product.title}</strong><label>Garment color<select aria-label="Garment color" value={selectedColor} onChange={e => { const code = e.target.value; setSelectedColor(code); const available = garmentViews(product, code); const chosen = Object.keys(available); setViews(chosen); if (!chosen.includes(activeView))
             setActiveView(chosen[0]); setFailedViews([]); markDirty(); }}>{product.colors.map(c => <option key={c.code} value={c.code}>{c.name}</option>)}</select></label>
     <h2>2. Choose views</h2><button type="button" onClick={() => { setViews(Object.keys(photos)); setFailedViews([]); markDirty(); }}>Show all views</button><div className="mockup-view-choices">{Object.entries(photos).map(([view, image]) => <label key={view} className={views.includes(view) ? 'chosen' : ''}><input type="checkbox" checked={views.includes(view)} disabled={busy || (views.length === 1 && views[0] === view)} onChange={() => toggleView(view)}/><img src={image} alt="" loading="lazy" referrerPolicy="no-referrer"/><span>{viewLabels[view] || view}</span></label>)}</div><small>Flat garment photos only. No model photos.</small></>}
@@ -218,7 +182,7 @@ export default function Design() {
     <div className="mockup-add-actions"><button type="button" onClick={() => { setLayers(old => [...old.filter(l => l.id !== selected.id), selected]); markDirty(); }}>Bring to front</button><button type="button" className="mockup-remove" onClick={() => { setLayers(old => old.filter(l => l.id !== selected.id)); setSelectedLayer(''); markDirty(); }}>Remove layer</button></div></>}
    </fieldset>
    <section className="card section mockup-preview"><div className="mockup-preview-heading"><h2>Artboards</h2><small>{product ? product.style + ' · ' + (color?.name || selectedColor) : 'Choose a garment to begin'}</small></div>
-    {!product ? <div className="mockup-empty">Find a garment on the left, then choose the views you want to show.</div> : <div className={'mockup-artboards ' + (views.length <= 2 ? 'expanded-views' : '')}>{views.map(view => <section key={view} className={'mockup-board ' + (activeView === view ? 'active' : '')}><button type="button" className="mockup-board-title" aria-pressed={activeView === view} onClick={() => { setActiveView(view); setSelectedLayer(''); }}>{viewLabels[view] || view}{activeView === view ? ' · Editing' : ''}</button><div className="mockup-stage" onClick={() => { setActiveView(view); setSelectedLayer(''); }}>
+    {!product ? <div className="mockup-empty">Choose one of the four preloaded garments on the left to begin.</div> : <div className={'mockup-artboards ' + (views.length <= 2 ? 'expanded-views' : '')}>{views.map(view => <section key={view} className={'mockup-board ' + (activeView === view ? 'active' : '')}><button type="button" className="mockup-board-title" aria-pressed={activeView === view} onClick={() => { setActiveView(view); setSelectedLayer(''); }}>{viewLabels[view] || view}{activeView === view ? ' · Editing' : ''}</button><div className="mockup-stage" onClick={() => { setActiveView(view); setSelectedLayer(''); }}>
     {!photos[view] || failedViews.includes(view) ? <p>This photo could not be loaded. Choose another view or color.</p> : <><img className="mockup-garment" src={photos[view]} alt={product.style + ' ' + (color?.name || selectedColor) + ' ' + (viewLabels[view] || view)} draggable={false} referrerPolicy="no-referrer" onError={() => setFailedViews(old => [...old, view])}/>
     {layers.filter(l => l.view === view).map(item => <div key={item.id} className={'mockup-artwork ' + (selectedLayer === item.id ? 'selected' : '')} style={{ left: item.x + '%', top: item.y + '%', width: item.width + '%', transform: 'translate(-50%,-50%) rotate(' + item.rotation + 'deg)' }} role="button" aria-label={(item.kind === 'text' ? 'Text: ' + item.text : 'Artwork: ' + item.name) + ' on ' + (viewLabels[view] || view)} tabIndex={0} onClick={e => { e.stopPropagation(); setSelectedLayer(item.id); setActiveView(view); }} onPointerDown={e => { if (!busy)
                         begin(e, item); }} onPointerMove={move} onPointerUp={finish} onPointerCancel={finish} onKeyDown={e => { if (busy)
@@ -231,7 +195,6 @@ export default function Design() {
     </div></section>)}</div>}<p>Click a view to edit it. Drag artwork or text to move it; drag the corner to resize. Arrow keys move the selected layer (Shift for larger steps).</p>
    </section>
   </div>
-  <PricingPanel />
-  {activeGarmentType && <div className="garment-picker-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setActiveGarmentType(null); }}><section className="garment-picker-dialog" role="dialog" aria-modal="true" aria-labelledby="garment-picker-title"><div className="garment-picker-heading"><div><div className="eyebrow">SELECT A GARMENT</div><h2 id="garment-picker-title">Choose a {activeGarmentType.label.toLowerCase()}</h2></div><button type="button" aria-label="Close garment selector" onClick={() => setActiveGarmentType(null)}>×</button></div><p className="garment-picker-recommendation">Recommended: <b>{activeGarmentType.description}</b></p><label>Search styles<input autoFocus aria-label="Find SanMar style" value={query} onChange={event => setQuery(event.target.value)} placeholder="Enter a style code, like NL3600"/></label>{searchError ? <p role="status" className="warn">{searchError}</p> : <div className="mockup-style-list" aria-label={`${activeGarmentType.label} styles`}>{styles.length ? styles.map(style => <button type="button" className="garment-style-option" key={style} disabled={busy} onClick={() => { setActiveGarmentType(null); void chooseStyle(style); }}><span className="garment-placeholder" aria-hidden="true">{activeGarmentType.label.slice(0, 1)}</span><span><strong>{style}</strong><small>Tap to open colors and flat garment views</small></span><span aria-hidden="true">›</span></button>) : <p>Loading styles…</p>}{total > styles.length && <small>Showing {styles.length} styles. Enter more of a style code to narrow the list.</small>}</div>}</section></div>}
+    {activeGarmentType && <div className="garment-picker-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setActiveGarmentType(null); }}><section className="garment-picker-dialog" role="dialog" aria-modal="true" aria-labelledby="garment-picker-title"><div className="garment-picker-heading"><div><div className="eyebrow">PRELOADED STYLE</div><h2 id="garment-picker-title">Choose a {activeGarmentType.label.toLowerCase()}</h2></div><button type="button" aria-label="Close garment selector" onClick={() => setActiveGarmentType(null)}>×</button></div><p className="garment-picker-recommendation">Ready to design: <b>{activeGarmentType.description}</b></p><div className="mockup-style-list" aria-label={`${activeGarmentType.label} styles`}><button type="button" className="garment-style-option" disabled={busy} onClick={() => { setActiveGarmentType(null); chooseStyle(activeGarmentType.prefix); }}><img className="sanmar-photo" src={preloadedGarments[activeGarmentType.prefix]?.image} alt=""/><span><strong>{activeGarmentType.prefix}</strong><small>{preloadedGarments[activeGarmentType.prefix]?.title} · SanMar photo · {preloadedGarments[activeGarmentType.prefix]?.colors[0]?.name}</small></span><span aria-hidden="true">›</span></button><small>Loaded locally · no catalog search</small></div></section></div>}
  </div>;
 }

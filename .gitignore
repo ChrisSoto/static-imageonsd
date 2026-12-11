@@ -4,3 +4,16 @@ node_modules
 .env
 *.zip
 ignore.html
+# Local credentials, build output, and customer records
+.env.*
+!.env.example
+/dist/
+/output/
+/ExportsOrdersJob_*.csv
+/daily-transactions-*.html
+/quote-*.png
+/sanmar-hat-cart.png
+*.pem
+*.key
+*-firebase-adminsdk-*.json
+*.log
