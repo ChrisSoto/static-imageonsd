@@ -1,19 +1,19 @@
-node_modules
-.cache
-.DS_Store
-.env
-*.zip
-ignore.html
-# Local credentials, build output, and customer records
-.env.*
-!.env.example
-/dist/
-/output/
+node_modules/
+.next/
+out/
+.env*
+*.log
+.local/
+sync-helper/local-config.js
+legacy-source/functions/node_modules/
+
+# Local customer order exports
+/content/order-status.json
+/content/deployed-order-status.json
+
+# Local customer exports and credentials
 /ExportsOrdersJob_*.csv
 /daily-transactions-*.html
-/quote-*.png
-/sanmar-hat-cart.png
 *.pem
 *.key
 *-firebase-adminsdk-*.json
-*.log
